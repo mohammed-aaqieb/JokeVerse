@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JokeVerse - Infinite Laughter</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --accent: #f093fb;
+            --background: #0a0e27;
+            --text: #ffffff;
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+            color: var(--text);
+        }
+
+        /* Animated gradient background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            opacity: 0.9;
+            z-index: 0;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            top: -200px;
+            left: -200px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            bottom: -250px;
+            right: -250px;
+            animation-delay: 7s;
+        }
+
+        .orb-3 {
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            top: 50%;
+            left: 50%;
+            animation-delay: 14s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(100px, -100px) scale(1.1); }
+            66% { transform: translate(-100px, 100px) scale(0.9); }
+        }
+
+        /* Grid pattern overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            animation: fadeInScale 1s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes fadeInScale {
+            from { 
+                opacity: 0; 
+                transform: scale(0.9) translateY(40px);
+            }
+            to { 
+                opacity: 1; 
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .logo-wrapper {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .logo-glow {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, rgba(255,215,0,0.4), transparent 70%);
+            filter: blur(20px);
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .logo {
+            font-size: 5rem;
+            background: linear-gradient(135deg, #ffd700, #ffed4e, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 30px rgba(255,215,0,0.6));
+            animation: logoFloat 3s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0px) rotate(-5deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 4.5rem;
+            font-weight: 900;
+            text-shadow: 0 0 40px rgba(255,255,255,0.5);
+            margin-bottom: 15px;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, #fff, #e0e0e0, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmerText 3s ease-in-out infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes shimmerText {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.3rem;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        /* Top Controls (Favorites, Submit) */
+        .top-controls {
+            position: absolute;
+            top: 0;
+            right: 0;
+            display: flex;
+            gap: 15px;
+        }
+
+        .icon-btn {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.1);
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            padding: 20px 40px;
+            border-radius: 20px;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .stat-item:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        .stat-item .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            display: block;
+            background: linear-gradient(135deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-item .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Laugh Meter */
+        .laugh-meter-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 10px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .laugh-meter-label {
+            text-align: center;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .laugh-meter-bar {
+            height: 10px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .laugh-meter-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            border-radius: 5px;
+            transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 0 10px rgba(255, 154, 158, 0.7);
+        }
+
+        .joke-card {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 40px;
+            padding: 70px 60px;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.3);
+            margin-bottom: 35px;
+            position: relative;
+            overflow: hidden;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .joke-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 50px 120px rgba(0,0,0,0.4);
+        }
+
+        /* Animated gradient border */
+        .joke-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb, #4facfe, #00f2fe);
+            background-size: 400% 400%;
+            border-radius: 40px;
+            z-index: -1;
+            animation: gradientBorder 8s ease infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes gradientBorder {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .category-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            background: transparent;
+            border: none;
+            color: #a0aec0;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            color: #667eea;
+            transform: scale(1.2);
+        }
+
+        .action-btn.active {
+            color: #e53e3e;
+            animation: heartBeat 0.5s ease-in-out;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        .joke-setup {
+            font-size: 2rem;
+            color: #1a202c;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .joke-punchline {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            line-height: 1.6;
+            animation: gradientFlow 3s ease infinite;
+            position: relative;
+            min-height: 1.8rem;
+        }
+
+        @keyframes gradientFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 20px 25px;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            color: #667eea;
+            text-transform: capitalize;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            border-color: #667eea;
+            color: #5568d3;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            grid-column: 1 / -1;
+            font-size: 1.3rem;
+            padding: 25px;
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.6);
+            transform: translateY(-8px) scale(1.02);
+        }
+
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            color: #667eea;
+            font-size: 3rem;
+            animation: spinPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes spinPulse {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+        }
+
+        .loading-spinner.active {
+            display: block;
+        }
+
+        .reactions {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 35px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .reaction-btn {
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .reaction-btn:hover {
+            transform: scale(1.3) rotate(15deg);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+            border-color: #667eea;
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 40px;
+            border-radius: 30px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            color: #2d3748;
+            font-weight: 800;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #a0aec0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4a5568;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .favorites-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .favorite-item {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #edf2f7;
+        }
+
+        .favorite-item:hover {
+            background: #edf2f7;
+            transform: translateX(5px);
+        }
+
+        .favorite-item p {
+            color: #2d3748;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .favorite-item .fav-cat {
+            font-size: 0.75rem;
+            color: #667eea;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 3rem;
+            animation: particleRise 3s ease-out forwards;
+            filter: drop-shadow(0 0 10px currentColor);
+            z-index: 9999;
+        }
+
+        @keyframes particleRise {
+            0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+            100% { transform: translateY(-200px) rotate(720deg) scale(0); opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 3rem; }
+            .logo { font-size: 3.5rem; }
+            .joke-card { padding: 40px 25px; min-height: 350px; }
+            .joke-setup { font-size: 1.5rem; }
+            .joke-punchline { font-size: 1.3rem; }
+            .controls { grid-template-columns: 1fr 1fr; }
+            .btn-primary { font-size: 1.1rem; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="container">
+        <div class="header">
+            <div class="top-controls">
+                <button class="icon-btn" onclick="openModal('submitModal')" title="Submit Joke">
+                    <i class="fas fa-plus"></i>
+                </button>
+                <button class="icon-btn" onclick="openModal('favoritesModal'); loadFavorites();" title="Favorites">
+                    <i class="fas fa-heart"></i>
+                </button>
+            </div>
+            <div class="logo-wrapper">
+                <div class="logo-glow"></div>
+                <i class="fas fa-laugh-beam logo"></i>
+            </div>
+            <h1>JokeVerse</h1>
+            <p>Infinite laughter from across the multiverse</p>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-number" id="jokesViewed">0</span>
+                <span class="stat-label">Jokes Viewed</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="laughsGiven">0</span>
+                <span class="stat-label">Laughs Given</span>
+            </div>
+        </div>
+
+        <div class="laugh-meter-container">
+            <div class="laugh-meter-label">Laugh Meter</div>
+            <div class="laugh-meter-bar">
+                <div class="laugh-meter-fill" id="laughMeterFill"></div>
+            </div>
+        </div>
+
+        <div class="joke-card" id="jokeCard">
+            <div id="jokeContent">
+                <div class="card-header">
+                    <div class="category-badge" id="category">
+                        <i class="fas fa-sparkles"></i>
+                        <span>Ready</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="action-btn" onclick="speakJoke()" title="Listen">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <button class="action-btn" id="favBtn" onclick="toggleFavorite()" title="Add to Favorites">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="joke-setup" id="setup">Click any button below to unleash infinite laughter!</div>
+                <div class="joke-punchline" id="punchline"></div>
+                
+                <div class="loading-spinner" id="loadingSpinner">
+                    <i class="fas fa-circle-notch"></i>
+                </div>
+                
+                <div class="reactions">
+                    <button class="reaction-btn" onclick="react('😂')" title="Hilarious!">😂</button>
+                    <button class="reaction-btn" onclick="react('😄')" title="Funny!">😄</button>
+                    <button class="reaction-btn" onclick="react('🤔')" title="Hmm...">🤔</button>
+                    <button class="reaction-btn" onclick="react('❤️')" title="Love it!">❤️</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn" onclick="getJokeByCategory('programming')">
+                <i class="fas fa-code"></i> Programming
+            </button>
+            <button class="btn" onclick="getJokeByCategory('dad')">
+                <i class="fas fa-user-tie"></i> Dad Jokes
+            </button>
+            <button class="btn" onclick="getJokeByCategory('knock-knock')">
+                <i class="fas fa-door-open"></i> Knock Knock
+            </button>
+            <button class="btn" onclick="getJokeByCategory('community')">
+                <i class="fas fa-users"></i> Community
+            </button>
+            <button class="btn" onclick="getJokeByCategory('general')">
+                <i class="fas fa-dice"></i> General
+            </button>
+            <button class="btn btn-primary" onclick="getRandomJoke()">
+                <i class="fas fa-random"></i> Random Joke!
+            </button>
+        </div>
+    </div>
+
+    <!-- Submit Joke Modal -->
+    <div class="modal" id="submitModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Submit a Joke</h2>
+                <button class="close-btn" onclick="closeModal('submitModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>Setup</label>
+                <input type="text" class="form-control" id="submitSetup" placeholder="e.g., Why did the chicken cross the road?">
+            </div>
+            <div class="form-group">
+                <label>Punchline</label>
+                <input type="text" class="form-control" id="submitPunchline" placeholder="e.g., To get to the other side!">
+            </div>
+            <button class="btn btn-primary" style="width: 100%" onclick="submitJoke()">Submit Joke</button>
+        </div>
+    </div>
+
+    <!-- Favorites Modal -->
+    <div class="modal" id="favoritesModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Your Favorites</h2>
+                <button class="close-btn" onclick="closeModal('favoritesModal')">&times;</button>
+            </div>
+            <div class="favorites-list" id="favoritesList">
+                <!-- Favorites will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let jokesViewed = 0;
+        let laughsGiven = 0;
+        let currentJoke = null;
+
+        // --- Core Joke Functions ---
+
+        async function getRandomJoke() {
+            await fetchAndDisplay('/api/joke');
+        }
+
+        async function getJokeByCategory(category) {
+            await fetchAndDisplay(`/api/joke/${category}`);
+        }
+
+        async function fetchAndDisplay(url) {
+            showLoading();
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                if (data.error) throw new Error(data.error);
+                displayJoke(data);
+            } catch (error) {
+                console.error('Error:', error);
+                hideLoading();
+                document.getElementById('setup').textContent = 'Oops! Failed to fetch a joke. Please try again.';
+            }
+        }
+
+        function displayJoke(joke) {
+            currentJoke = joke;
+            jokesViewed++;
+            updateStats();
+            updateFavIcon();
+            
+            const jokeCard = document.getElementById('jokeCard');
+            
+            // Animation reset
+            jokeCard.style.transform = 'scale(0.95) rotateX(10deg)';
+            jokeCard.style.opacity = '0.5';
+            
+            setTimeout(() => {
+                hideLoading();
+                
+                const categoryIcon = {
+                    'programming': 'fa-code',
+                    'dad': 'fa-user-tie',
+                    'knock-knock': 'fa-door-open',
+                    'general': 'fa-dice',
+                    'community': 'fa-users',
+                    'random': 'fa-random'
+                };
+                
+                const icon = categoryIcon[joke.category] || 'fa-tag';
+                document.getElementById('category').innerHTML = `
+                    <i class="fas ${icon}"></i>
+                    <span>${joke.category}</span>
+                `;
+                document.getElementById('setup').textContent = joke.setup;
+                document.getElementById('punchline').textContent = '';
+                document.getElementById('punchline').style.display = 'none';
+                
+                jokeCard.style.transform = 'scale(1) rotateX(0deg)';
+                jokeCard.style.opacity = '1';
+                
+                // Reveal punchline
+                setTimeout(() => {
+                    document.getElementById('punchline').style.display = 'block';
+                    document.getElementById('punchline').textContent = joke.punchline;
+                    playSound('pop');
+                }, 2000);
+            }, 300);
+        }
+
+        function showLoading() {
+            document.getElementById('setup').style.display = 'none';
+            document.getElementById('punchline').style.display = 'none';
+            document.getElementById('loadingSpinner').classList.add('active');
+            document.getElementById('favBtn').classList.remove('active');
+            document.querySelector('.card-actions').style.opacity = '0';
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingSpinner').classList.remove('active');
+            document.getElementById('setup').style.display = 'block';
+            document.querySelector('.card-actions').style.opacity = '1';
+        }
+
+        // --- Features ---
+
+        function react(emoji) {
+            laughsGiven++;
+            updateStats();
+            updateLaughMeter();
+            playSound('laugh');
+            
+            // Particle explosion
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.textContent = emoji;
+                    particle.style.left = (Math.random() * window.innerWidth) + 'px';
+                    particle.style.top = (window.innerHeight / 2 + Math.random() * 100) + 'px';
+                    document.body.appendChild(particle);
+                    setTimeout(() => particle.remove(), 2000);
+                }, i * 50);
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('jokesViewed').textContent = jokesViewed;
+            document.getElementById('laughsGiven').textContent = laughsGiven;
+        }
+
+        function updateLaughMeter() {
+            const maxLaughs = 50; // Level up every 50 laughs
+            const percentage = (laughsGiven % maxLaughs) / maxLaughs * 100;
+            document.getElementById('laughMeterFill').style.width = `${percentage}%`;
+        }
+
+        function speakJoke() {
+            if (!currentJoke) return;
+            const utterance = new SpeechSynthesisUtterance(`${currentJoke.setup} ... ${currentJoke.punchline}`);
+            utterance.rate = 0.9;
+            utterance.pitch = 1.1;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // --- Favorites System ---
+
+        function toggleFavorite() {
+            if (!currentJoke) return;
+            
+            let favorites = JSON.parse(localStorage.getItem('jokeFavorites') || '[]');
+            const index = favorites.findIndex(j => j.setup === currentJoke.setup);
+            
+            if (index === -1) {
+                favorites.push(currentJoke);
+                document.getElementById('favBtn').classList.add('active');
+                document.getElementById('favBtn').innerHTML = '<i class="fas fa-heart"></i>';
+            } else {
+                favorites.splice(index, 1);
+                document.getElementById('favBtn').classList.remove('active');
+                document.getElementById('favBtn').innerHTML = '<i class="far fa-heart"></i>';
+            }
+            
+            localStorage.setItem('jokeFavorites', JSON.stringify(favorites));
+        }
+
+        function updateFavIcon() {
+            if (!currentJoke) return;
+            const favorites = JSON.parse(localStorage.getItem('jokeFavorites') || '[]');
+            const isFav = favorites.some(j => j.setup === currentJoke.setup);
+            const btn = document.getElementById('favBtn');
+            if (isFav) {
+                btn.classList.add('active');
+                btn.innerHTML = '<i class="fas fa-heart"></i>';
+            } else {
+                btn.classList.remove('active');
+                btn.innerHTML = '<i class="far fa-heart"></i>';
+            }
+        }
+
+        function loadFavorites() {
+            const list = document.getElementById('favoritesList');
+            const favorites = JSON.parse(localStorage.getItem('jokeFavorites') || '[]');
+            
+            if (favorites.length === 0) {
+                list.innerHTML = '<p style="text-align:center; color:#718096;">No favorites yet!</p>';
+                return;
+            }
+            
+            list.innerHTML = favorites.map(joke => `
+                <div class="favorite-item" onclick='displayJoke(${JSON.stringify(joke)}); closeModal("favoritesModal")'>
+                    <div class="fav-cat">${joke.category}</div>
+                    <p><strong>${joke.setup}</strong></p>
+                    <p>${joke.punchline}</p>
+                </div>
+            `).join('');
+        }
+
+        // --- Community Jokes ---
+
+        async function submitJoke() {
+            const setup = document.getElementById('submitSetup').value;
+            const punchline = document.getElementById('submitPunchline').value;
+            
+            if (!setup || !punchline) {
+                alert('Please fill in both fields!');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/joke/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ setup, punchline })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('Joke submitted successfully!');
+                    closeModal('submitModal');
+                    document.getElementById('submitSetup').value = '';
+                    document.getElementById('submitPunchline').value = '';
+                }
+            } catch (error) {
+                console.error('Error submitting joke:', error);
+                alert('Failed to submit joke.');
+            }
+        }
+
+        // --- Modal Logic ---
+
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+
+        // --- Sound Effects ---
+        // Simple synth sounds to avoid external assets
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            if (type === 'pop') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.1);
+            } else if (type === 'laugh') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+                osc.frequency.linearRampToValueAtTime(600, audioCtx.currentTime + 0.1);
+                osc.frequency.linearRampToValueAtTime(400, audioCtx.currentTime + 0.2);
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.3);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            }
+        }
+
+        // --- Init ---
+
+        window.addEventListener('load', () => {
+            setTimeout(getRandomJoke, 800);
+        });
+    </script>
+</body>
+</html>
