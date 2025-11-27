@@ -1,6 +1,6 @@
 # JokeVerse - Infinite Laughter Generator 🎭
 
-![JokeVerse UI](jokeverse_ui_screenshot_1764258374636.png)
+![JokeVerse UI](screenshot.png)
 
 **JokeVerse** is a modern, interactive web application designed to deliver infinite laughter. Built with Flask and featuring a stunning glassmorphism UI, it aggregates jokes from multiple sources and allows the community to share their own humor.
 
@@ -54,3 +54,4 @@ Contributions are welcome! Feel free to open issues or submit pull requests to a
 ## 📄 License
 
 This project is open source and available under the [MIT License](LICENSE).
+
